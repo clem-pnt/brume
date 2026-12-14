@@ -67,7 +67,7 @@ def etape_1():
     onglet = nav.onglets[0]
     nav.carnet.set_current_page(0)
     code = """
-      document.getElementById('nom').value = 'Clément';
+      document.getElementById('nom').value = 'Camille';
       document.querySelector('[name=message]').value = 'Bonjour\\nligne 2';
       document.querySelector('[name=choix]').checked = true;
       document.getElementById('pays').selectedIndex = 2;
@@ -115,7 +115,7 @@ def etape_4():
         etat = json.loads(res)
         print(f"  état après réveil : {etat}", flush=True)
         verifier(etat["n"] == avant["n"] + 1, "la page a été rechargée (un nouveau chargement)")
-        verifier(etat["nom"] == "Clément", "champ texte restauré")
+        verifier(etat["nom"] == "Camille", "champ texte restauré")
         verifier(etat["message"] == "Bonjour\nligne 2", "zone de texte restaurée")
         verifier(etat["choix"] is True, "case à cocher restaurée")
         verifier(etat["pays"] == 2, "liste déroulante restaurée")
