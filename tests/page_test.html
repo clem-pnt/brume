@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Page de test Brume</title>
+<style>body { font-family: sans-serif; margin: 2em; } .bloc { height: 400px; border-bottom: 1px solid #ccc; }</style>
+</head>
+<body>
+<h1>Page de test Brume</h1>
+<form>
+  <input id="nom" type="text" value="">
+  <textarea name="message"></textarea>
+  <input name="choix" type="checkbox">
+  <select id="pays"><option>France</option><option>Belgique</option><option>Suisse</option></select>
+  <input id="secret" type="password" value="">
+</form>
+<script>
+  // Chargé à chaque visite : prouve que la page a bien été rechargée au réveil.
+  window.compteurChargements = (Number(sessionStorage.getItem("chargements") || 0) + 1);
+  sessionStorage.setItem("chargements", window.compteurChargements);
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement("div"); d.className = "bloc"; d.textContent = "Bloc " + i;
+    document.body.appendChild(d);
+  }
+</script>
+</body>
+</html>
