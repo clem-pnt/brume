@@ -16,6 +16,8 @@ def analyser(argv) -> Config:
     p.add_argument("--hiberner-apres", type=float, default=300, metavar="SECONDES",
                    help="inactivité avant hibernation d'un onglet en arrière-plan (0 = jamais, défaut 300)")
     p.add_argument("--sans-predictif", action="store_true", help="pas de réveil anticipé au survol")
+    p.add_argument("--sans-service-workers", action="store_true",
+                   help="désactive les service workers (moins de processus ; perd le hors-ligne et les notifications)")
     p.add_argument("--isolation-sites", action="store_true",
                    help="iframes inter-sites dans des processus séparés (expérimental dans WebKit)")
     p.add_argument("--modele-cache", choices=["document", "web"], default="document")
@@ -29,7 +31,8 @@ def analyser(argv) -> Config:
         urls += [l.strip() for l in a.fichier_urls.read_text().splitlines()
                  if l.strip() and not l.lstrip().startswith("#")]
     return Config(jit=a.jit, bloqueur=not a.sans_bloqueur, hiberner_apres=a.hiberner_apres,
-                  predictif=not a.sans_predictif, isolation_sites=a.isolation_sites,
+                  predictif=not a.sans_predictif, service_workers=not a.sans_service_workers,
+                  isolation_sites=a.isolation_sites,
                   modele_cache=a.modele_cache, limite_memoire_mo=a.limite_memoire,
                   profil=a.profil, urls=urls)
 

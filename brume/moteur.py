@@ -37,6 +37,11 @@ class Moteur:
         # Le cache « précédent/suivant » garde des pages entières en mémoire : désactivé.
         self.reglages.set_enable_page_cache(False)
         self._fonction("SiteIsolation", cfg.isolation_sites)
+        # Les service workers vivent dans leur propre processus, qui survit à
+        # l'hibernation de l'onglet : on les laisse s'arrêter vite quand ils sont inactifs.
+        self._fonction("ShouldUseServiceWorkerShortTimeout", True)
+        if not cfg.service_workers:
+            self._fonction("ServiceWorkers", False)
         if not cfg.jit:
             self._fonction("CSSSelectorJITCompiler", False)
 

@@ -20,6 +20,7 @@ class Config:
     bloqueur: bool = True             # blocage pubs/traqueurs par défaut
     hiberner_apres: float = 300.0     # secondes d'inactivité ; 0 = jamais
     predictif: bool = True            # réveil anticipé au survol de l'onglet
+    service_workers: bool = True      # False = moins de processus, mais pas de mode hors ligne ni de notifications
     isolation_sites: bool = False     # iframes inter-sites dans leur propre processus (expérimental dans WebKit)
     modele_cache: str = "document"    # "document" (caches réduits) ou "web" (défaut des navigateurs)
     limite_memoire_mo: int = 1024     # seuil de pression mémoire par processus web ; 0 = défaut du moteur

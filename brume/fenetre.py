@@ -171,6 +171,8 @@ class Navigateur(Gtk.ApplicationWindow):
                 continue
             raison = onglet.raison_de_rester_actif()
             if raison != onglet.raison_maintien:
+                if raison:
+                    self.journal(f"gardé actif ({raison}) : {onglet.titre}")
                 onglet.raison_maintien = raison
                 onglet.maj_etiquette()
             if delai > 0 and not raison and maintenant - onglet.arriere_plan_depuis >= delai:

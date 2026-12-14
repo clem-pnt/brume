@@ -1,0 +1,12 @@
+# Sites ouverts par le banc de mesure, un onglet chacun (le dernier est au premier plan).
+# Mélange : actualité chargée en pubs, plateformes lourdes en JavaScript, sites légers.
+https://fr.wikipedia.org/wiki/Navigateur_web
+https://www.lemonde.fr/
+https://www.20minutes.fr/
+https://www.marmiton.org/
+https://www.youtube.com/
+https://github.com/torvalds/linux
+https://stackoverflow.com/questions
+https://www.reddit.com/r/linux/
+https://www.theverge.com/
+https://www.bbc.com/news
