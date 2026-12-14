@@ -97,4 +97,4 @@ Ces briques de l'architecture visée ne peuvent pas être réalisées au-dessus 
 
 ## Licence
 
-À définir.
+GPL-3.0 ou ultérieure : voir [LICENSE](LICENSE).
